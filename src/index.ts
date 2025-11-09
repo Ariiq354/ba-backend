@@ -1,12 +1,18 @@
-import { serve } from "@hono/node-server";
-import app from "./app";
-import env from "./env";
+import createApp from "@/lib/create-app";
+import athar from "@/routes/athar/athar.index";
+import saham from "@/routes/saham/saham.index";
+import configureOpenAPI from "./lib/configure-open-api";
 
-const port = Number(env.PORT) || 3000;
-// eslint-disable-next-line no-console
-console.log(`Server is running on http://localhost:${port}/api/docs`);
+const app = createApp();
 
-serve({
-  fetch: app.fetch,
-  port,
+const routes = [
+  athar,
+  saham,
+];
+
+configureOpenAPI(app);
+routes.forEach((route) => {
+  app.route("/api/v1", route);
 });
+
+export default app;
